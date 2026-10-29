@@ -1,0 +1,15 @@
+# Ejecutables compilados (se regeneran desde el codigo)
+src/gemm_native
+src/gemm_scalar
+src/gemm_sve
+src/gemm_omp
+src/false_sharing
+*.o
+
+# Archivos auxiliares de gem5 (se conservan stats.txt y config.ini)
+results/**/*.dot
+results/**/*.svg
+results/**/fs/
+
+# Python
+__pycache__/
