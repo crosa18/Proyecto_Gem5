@@ -20,4 +20,4 @@ crear_issues.sh
 # Varios
 *.out
 __pycache__/
-.DS_Store
+.DS_Storecore.*
