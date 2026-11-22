@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560">
+<rect width="880" height="560" fill="white"/>
+<text x="440" y="35" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold">E3 - Aceleracion de GEMM con ARM SVE</text>
+<text x="440" y="57" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555">gem5 v26 | ArmTimingSimpleCPU | linea de cache: 128 bytes</text>
+<line x1="100" y1="75" x2="100" y2="430" stroke="#333" stroke-width="2"/>
+<line x1="100" y1="430" x2="790" y2="430" stroke="#333" stroke-width="2"/>
+<line x1="100" y1="430.0" x2="790" y2="430.0" stroke="#ddd"/>
+<text x="88" y="434.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0</text>
+<line x1="100" y1="359.0" x2="790" y2="359.0" stroke="#ddd"/>
+<text x="88" y="363.0" text-anchor="end" font-family="sans-serif" font-size="12">3.6</text>
+<line x1="100" y1="288.0" x2="790" y2="288.0" stroke="#ddd"/>
+<text x="88" y="292.0" text-anchor="end" font-family="sans-serif" font-size="12">7.2</text>
+<line x1="100" y1="217.0" x2="790" y2="217.0" stroke="#ddd"/>
+<text x="88" y="221.0" text-anchor="end" font-family="sans-serif" font-size="12">10.8</text>
+<line x1="100" y1="146.0" x2="790" y2="146.0" stroke="#ddd"/>
+<text x="88" y="150.0" text-anchor="end" font-family="sans-serif" font-size="12">14.4</text>
+<line x1="100" y1="75.0" x2="790" y2="75.0" stroke="#ddd"/>
+<text x="88" y="79.0" text-anchor="end" font-family="sans-serif" font-size="12">18.0</text>
+<text x="150" y="454" text-anchor="middle" font-family="sans-serif" font-size="14">128</text>
+<text x="345" y="454" text-anchor="middle" font-family="sans-serif" font-size="14">256</text>
+<text x="540" y="454" text-anchor="middle" font-family="sans-serif" font-size="14">512</text>
+<text x="735" y="454" text-anchor="middle" font-family="sans-serif" font-size="14">1024</text>
+<polyline points="150,377.6 345,330.2 540,247.8 735,138.1" fill="none" stroke="#2463b2" stroke-width="3"/>
+<circle cx="150" cy="377.6" r="5" fill="#2463b2"/>
+<circle cx="345" cy="330.2" r="5" fill="#2463b2"/>
+<circle cx="540" cy="247.8" r="5" fill="#2463b2"/>
+<circle cx="735" cy="138.1" r="5" fill="#2463b2"/>
+<line x1="285" y1="513" x2="320" y2="513" stroke="#2463b2" stroke-width="3"/><text x="328" y="518" font-family="sans-serif" font-size="14">N = 64</text>
+<polyline points="150,381.9 345,347.1 540,301.2 735,257.8" fill="none" stroke="#c05b24" stroke-width="3"/>
+<circle cx="150" cy="381.9" r="5" fill="#c05b24"/>
+<circle cx="345" cy="347.1" r="5" fill="#c05b24"/>
+<circle cx="540" cy="301.2" r="5" fill="#c05b24"/>
+<circle cx="735" cy="257.8" r="5" fill="#c05b24"/>
+<line x1="500" y1="513" x2="535" y2="513" stroke="#c05b24" stroke-width="3"/><text x="543" y="518" font-family="sans-serif" font-size="14">N = 128</text>
+<text x="445" y="486" text-anchor="middle" font-family="sans-serif" font-size="15">Longitud vectorial SVE (bits)</text>
+<text x="25" y="260" text-anchor="middle" transform="rotate(-90 25 260)" font-family="sans-serif" font-size="15">Speedup (veces)</text>
+</svg>
