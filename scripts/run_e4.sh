@@ -69,5 +69,6 @@ done
 # ---------- CSV ----------
 
 python3 scripts/parse_stats.py "$OUT" -o "$OUT/e4.csv"
+python3 scripts/plot_e4.py
 echo "Tiempo total: ${SECONDS} s"
 [ "$errores" -eq 0 ] || exit 1
