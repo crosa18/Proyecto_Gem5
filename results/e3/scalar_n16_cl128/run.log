@@ -1,0 +1,25 @@
+warn: The se.py script is deprecated. It will be removed in future releases of  gem5.
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:691: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/socket.cc:249: info: system.remote_gdb: Listening for connections on port 7000
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 26.0.0.0
+gem5 compiled Oct 24 2026 12:46:52
+gem5 started Nov 23 2026 03:11:36
+gem5 executing on a25ffe8a5685, pid 20
+command line: /opt/gem5/build/ARM_MESI/gem5.opt -d results/e3/scalar_n16_cl128 /opt/gem5/configs/deprecated/example/se.py --cpu-type=ArmTimingSimpleCPU --caches --cacheline_size=128 --param 'system.cpu[:].isa[:].sve_vl_se=1' -c /tmp/gemm_scalar -o 16
+
+**** REAL SIMULATION ****
+src/arch/arm/insts/pseudo.cc:174: warn: 	instruction 'bti' unimplemented
+src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)
+src/arch/arm/insts/pseudo.cc:174: warn: 	instruction 'unallocated_hint' unimplemented
+src/arch/arm/insts/pseudo.cc:174: warn: 	instruction 'bti' unimplemented
+src/sim/syscall_emul.hh:812: warn: Unsupported ioctl call (return ENOTTY): ioctl(1, 0x802c542a, ...) @ (0x4456dc=>0x4456e0).(0=>1)
+N=16  error maximo=8.340e-08  -> OK
+Exiting @ tick 339781000 because exiting with last active thread context
