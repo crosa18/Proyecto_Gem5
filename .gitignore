@@ -21,3 +21,8 @@ crear_issues.sh
 *.out
 __pycache__/
 .DS_Storecore.*
+
+# Archivos auxiliares de Windows / WSL
+*:Zone.Identifier
+core.*
+!results/e5/fs/
