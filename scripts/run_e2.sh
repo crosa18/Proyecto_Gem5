@@ -8,7 +8,8 @@ cd "$(dirname "$0")/.."
 : "${M5INC:?Falta M5INC}"
 : "${M5LIB:?Falta M5LIB}"
 
-OUT=results/e2
+OUT="${OUT:-results/e2}"
+LQ="${LQ:-}"
 BIN=/tmp/gemm_scalar_e2
 ANCHOS="${ANCHOS:-1 2 4 8}"
 ROBS="${ROBS:-32 64 192}"
@@ -26,6 +27,8 @@ lanzar() {
         return
     fi
     rm -rf "$dir"; mkdir -p "$dir"
+    local extra=()
+    [[ -n "$LQ" ]] && extra+=(--param "system.cpu[:].LQEntries=$LQ" --param "system.cpu[:].SQEntries=$LQ")
     echo "Lanzando w${w}_rob${r}_n${n}"
     "$GEM5_MESI" -d "$dir" "$SE" \
         --cpu-type=ArmO3CPU --caches --l2cache \
@@ -36,6 +39,7 @@ lanzar() {
         --param "system.cpu[:].commitWidth=$w" \
 	--param "system.cpu[:].dispatchWidth=$w" \
         --param "system.cpu[:].numROBEntries=$r" \
+        "${extra[@]}" \
         -c "$BIN" -o "$n" > "$dir/salida.log" 2>&1
 }
 
