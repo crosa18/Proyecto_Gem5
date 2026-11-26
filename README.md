@@ -217,12 +217,3 @@ Notas:
 | E6: exploración bajo presupuesto | `report/e6_analisis_resultados.md` |
 
 Aprendizaje continuo: `report/ac1_ac2/` (planes de aprendizaje y fichas de vigilancia) y `report/bitacoras/` (bitácoras individuales).
-
-## Respaldo de la imagen (opcional)
-
-```bash
-docker save crosa21/gem5-arqui:v26 | gzip > gem5-arqui-v26.tar.gz     # guardar
-docker load < gem5-arqui-v26.tar.gz                                    # restaurar
-```
-
-Los archivos `.tar.gz` están en el `.gitignore`, no se suben al repositorio.
