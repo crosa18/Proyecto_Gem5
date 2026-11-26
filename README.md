@@ -1,6 +1,6 @@
 # Arquitecturas paralelas para GEMM en gem5
 
-Proyecto 2 de Arquitectura de Computadoras (EL4314, TEC).
+Proyecto 2 de Arquitectura de Computadoras I (EL4314, TEC).
 
 Se evalúan en gem5 (modo SE, ARMv8 + SVE) núcleos superescalares, extensiones vectoriales, multiprocesadores y protocolos de coherencia para la multiplicación de matrices densas C = A x B en precisión simple. La pregunta central es qué combinación de núcleos, ancho superescalar, longitud vectorial y protocolo de coherencia minimiza el tiempo de ejecución de GEMM con un presupuesto de 32 unidades de costo.
 
@@ -8,21 +8,29 @@ Se evalúan en gem5 (modo SE, ARMv8 + SVE) núcleos superescalares, extensiones 
 
 ## Integrantes
 
-- Adrian Enrique Parajeles Alvarado
-- Sebastián Rojas Arias
-- Jose Julian Rojas Hernandez
-- Cristian Rosa Rodas
+| Integrante | Experimento a cargo |
+|---|---|
+| Adrian Enrique Parajeles Alvarado | E2 |
+| Jose Julian Rojas Hernandez | E3 |
+| Cristian Rosa Rodas | E4 |
+| Sebastián Rojas Arias | E5 |
+
+E1 y E6 se realizaron en conjunto.
+
+## Resultado principal
+
+La configuración recomendada es **8 núcleos O3, ancho 4 y VL de 256 bits (costo 32)**: ejecuta GEMM con N = 128 en 63.3 µs (66.2 GFLOP/s). El detalle está en `report/e6_analisis_resultados.md`.
 
 ## Estructura del repositorio
 
 ```
 Proyecto_Gem5/
 ├─ docker/    Dockerfile de la imagen (gem5 con MESI y MOESI, libm5 y compilador cruzado)
-├─ src/       programas en C (gemm_scalar.c, gemm_sve.c, gemm_omp.c, false_sharing.c)
-├─ configs/   scripts de configuración de gem5
-├─ scripts/   gem5docker.sh, run_e1.sh ... run_e6.sh, parse_stats.py, plot_e1.py
-├─ results/   salidas de gem5 por corrida + CSV
-└─ report/    informe IEEE
+├─ src/       gemm_scalar.c, gemm_sve.c, gemm_omp.c, gemm_omp_sve.c, false_sharing.c
+├─ configs/   configuraciones de gem5
+├─ scripts/   gem5docker.sh, run_e1.sh ... run_e6.sh, parse_stats.py y scripts de gráficos
+├─ results/   salidas de gem5 por corrida (stats.txt, config.ini, salida.log) + CSV y gráficos
+└─ report/    análisis por experimento, AC1/AC2, bitácoras e informe IEEE
 ```
 
 ## Versión de gem5
@@ -31,9 +39,9 @@ gem5 v26.0.0.0 (rama `stable`), commit `fed0e07e93`. Todo el grupo usa esta vers
 
 ## Entorno de trabajo (Docker)
 
-Todo se ejecuta dentro de la imagen `crosa21/gem5-arqui:v26`, que ya trae gem5 compilado para ARM con los dos protocolos de coherencia, libm5 y el compilador cruzado. Así nadie tiene que compilar gem5. La imagen se construye con `docker/Dockerfile`, que copia un gem5 ya compilado a `/opt/gem5`.
+Todo se ejecuta dentro de la imagen `crosa21/gem5-arqui:v26`, que trae gem5 compilado para ARM con los dos protocolos de coherencia, libm5 y el compilador cruzado. Nadie tiene que compilar gem5. La imagen se construye con `docker/Dockerfile`, que copia un gem5 ya compilado a `/opt/gem5`.
 
-Dentro del contenedor están definidas estas variables:
+Variables definidas dentro del contenedor:
 
 | Variable | Valor |
 |---|---|
@@ -47,7 +55,8 @@ Otros datos del entorno:
 
 - Compilador cruzado: `aarch64-linux-gnu-gcc` 15.2 (Ubuntu 26.04)
 - CPUs: `ArmTimingSimpleCPU`, `ArmMinorCPU`, `ArmO3CPU`
-- La imagen incluye `python3-pandas` y `python3-matplotlib` para los scripts de análisis
+- Cachés por defecto de `se.py`: L1D de 64 KB y L2 compartida de 2 MB, líneas de 64 B
+- Incluye `python3-pandas` y `python3-matplotlib` para los scripts de análisis
 
 ### 1. Instalar Docker
 
@@ -59,7 +68,7 @@ sudo apt install -y docker.io
 sudo usermod -aG docker $USER
 ```
 
-Después ejecutar `exit`, en PowerShell `wsl --shutdown` y volver a abrir Ubuntu. En Windows sin WSL o en Mac se puede usar Docker Desktop.
+Después ejecutar `exit`, en PowerShell `wsl --shutdown` y volver a abrir Ubuntu. En Windows sin WSL o en Mac se puede usar Docker Desktop (en Mac con chip Apple la imagen corre emulada y es mucho más lenta).
 
 Probar que funciona:
 
@@ -67,7 +76,7 @@ Probar que funciona:
 docker run hello-world
 ```
 
-Debe aparecer "Hello from Docker!". Si dice que no se puede conectar al daemon, ejecutar `sudo service docker start` y repetir la prueba.
+Debe aparecer "Hello from Docker!". Si dice que no se puede conectar al daemon, ejecutar `sudo service docker start` y repetir.
 
 ### 2. Descargar la imagen
 
@@ -83,19 +92,19 @@ Desde la raíz del repositorio:
 ./scripts/gem5docker.sh
 ```
 
-El script monta el repositorio en `/work` dentro del contenedor, así que lo que se guarde ahí queda en la carpeta del repo. El prompt cambia a algo como `I have no name!@abc123:/work$`. Para salir: `exit`.
+El script monta el repositorio en `/work` y ejecuta el contenedor con el usuario propio, de modo que los archivos generados no quedan a nombre de `root`. El prompt cambia a algo como `ubuntu@abc123:/work$`. Para salir: `exit`.
 
-También se puede ejecutar un solo comando sin entrar al contenedor:
+También se puede ejecutar un comando sin entrar al contenedor:
 
 ```bash
-./scripts/gem5docker.sh scripts/run_e1.sh
+./scripts/gem5docker.sh bash scripts/run_e1.sh
 ```
 
-Si se quiere usar otra imagen, se define `GEM5_IMAGE` antes de llamar al script.
+Para usar otra imagen se define `GEM5_IMAGE` antes de llamar al script.
 
 ## Verificar la instalación
 
-Cada integrante debe hacer estas pruebas dentro del contenedor.
+Pruebas dentro del contenedor.
 
 ### A. Versión y herramientas
 
@@ -106,7 +115,7 @@ ls $M5LIB
 aarch64-linux-gnu-gcc --version
 ```
 
-Debe mostrar algo como `gem5 version 26.0.0.0`, los dos binarios `gem5.opt`, `libm5.a` en la carpeta de libm5 y la versión del compilador.
+Debe mostrar `gem5 version 26.0.0.0`, los dos binarios `gem5.opt`, `libm5.a` y la versión del compilador.
 
 ### B. Nombres de CPU
 
@@ -124,44 +133,90 @@ $GEM5_MESI -d /tmp/prueba_se $SE --cpu-type=ArmTimingSimpleCPU --caches -c src/g
 grep -E "simSeconds|simInsts" /tmp/prueba_se/stats.txt
 ```
 
-Debe imprimir una línea con `-> OK` (el resultado de GEMM coincide con la referencia), el mensaje final `Exiting @ tick ... because exiting with last active thread context` y los valores de `simSeconds` y `simInsts`.
+Debe imprimir `-> OK`, el mensaje `Exiting @ tick ... because exiting with last active thread context` y los valores de `simSeconds` y `simInsts`.
 
-### D. Ruby con los dos protocolos (lo necesita E5)
+### D. Ruby con los dos protocolos
 
 ```bash
 $GEM5_MESI -d /tmp/prueba_mesi $SE -n 2 --ruby --cpu-type=ArmTimingSimpleCPU -c src/gemm_scalar -o 16
 $GEM5_MOESI -d /tmp/prueba_moesi $SE -n 2 --ruby --cpu-type=ArmTimingSimpleCPU -c src/gemm_scalar -o 16
 ```
 
-Cada una debe terminar con el mismo mensaje final (el `-> OK` puede salir dos veces, una por núcleo). Si alguna falla, mandar las últimas líneas del error al grupo.
+Cada una debe terminar con el mismo mensaje final.
 
-## Compilar y ejecutar un programa
+## Compilación de los programas
 
-Dentro del contenedor, los programas se compilan de forma estática para AArch64 y se enlazan con libm5 para delimitar la región de interés con `m5_reset_stats()` y `m5_dump_stats()`:
+Todos se compilan de forma estática para AArch64 y se enlazan con libm5, que delimita la región de interés (ROI) con `m5_reset_stats()` y `m5_dump_stats()`. Las estadísticas que se analizan son solo las del primer bloque de `stats.txt` (la ROI).
+
+| Programa | Uso | Compilación |
+|---|---|---|
+| `gemm_scalar.c` | E1, E2 | `-O2 -fno-tree-vectorize` |
+| `gemm_sve.c` | E3 | `-O3 -march=armv8-a+sve` |
+| `gemm_omp.c` | E4, E5 | `-O2 -fno-tree-vectorize -fopenmp` |
+| `gemm_omp_sve.c` | E6 | `-O3 -march=armv8-a+sve -fopenmp` |
+| `false_sharing.c` | E5 | `-O2 -pthread` |
+
+Ejemplo:
 
 ```bash
 aarch64-linux-gnu-gcc -O2 -fno-tree-vectorize -static -I$M5INC src/gemm_scalar.c -o src/gemm_scalar -L$M5LIB -lm5 -lm
 $GEM5_MESI -d results/<carpeta> $SE --cpu-type=ArmO3CPU --caches --l2cache -c src/gemm_scalar -o 128
 ```
 
+Argumentos de los programas: `gemm_scalar` y `gemm_sve` reciben `N`; `gemm_omp` y `gemm_omp_sve` reciben `"N HILOS"`; `false_sharing` recibe `"HILOS pad|nopad [iteraciones]"`.
+
 Para comprobar el resultado en el equipo nativo (sin gem5) se compila con `-DNATIVE`:
 
 ```bash
-gcc -O2 -DNATIVE src/gemm_scalar.c -o src/gemm_native -lm
-./src/gemm_native 16
+gcc -O2 -fopenmp -DNATIVE src/gemm_omp.c -o /tmp/gemm_native -lm
+/tmp/gemm_native 16 4
 ```
 
-Los comandos para SVE, OpenMP y false_sharing se documentarán aquí cuando estén validados. Los nombres de los parámetros de gem5 (anchos de emisión, ROB, longitud vectorial SVE, etc.) cambian entre versiones; se verificarán en v26.0.0.0 antes de E2 y E3.
+Al compilar con OpenMP estático aparece un aviso sobre `dlopen` en `libgomp.a`; es normal y no afecta.
+
+## Parámetros de gem5 v26 utilizados
+
+| Parámetro | Uso |
+|---|---|
+| `--param "system.cpu[:].issueWidth=W"` (y `fetch`, `decode`, `rename`, `dispatch`, `wb`, `commit`, `squash`) | Ancho del núcleo O3, igual en todas las etapas |
+| `--param "system.cpu[:].numROBEntries=R"` | Tamaño del ROB (E2) |
+| `--param "system.cpu[:].LQEntries=L"` | Tamaño de la cola de cargas (pruebas de E2) |
+| `--param "system.cpu[:].isa[:].sve_vl_se=K"` | Longitud vectorial SVE = K x 128 bits |
+| `--param "system.cpu[:].forwardComSize=16"` y `backComSize=16` | Colas internas del simulador; evitan el aborto por `TimeBuffer` con anchos pequeños. No modifican la microarquitectura |
+| `-n P` | Número de núcleos |
 
 ## Cómo reproducir los experimentos
 
-Cada experimento tiene un script `scripts/run_eX.sh` que compila, corre todas las configuraciones y genera el CSV y los gráficos. Por ahora está E1:
+Cada experimento tiene su script. Todos se ejecutan desde la raíz del repositorio, verifican el resultado de cada corrida y escriben en `results/eX/`.
 
-```bash
-./scripts/gem5docker.sh scripts/run_e1.sh
-```
+| Exp. | Comando | Genera |
+|---|---|---|
+| E1 | `./scripts/gem5docker.sh bash scripts/run_e1.sh` | 6 corridas, `e1.csv`, `e1_ipc.png` |
+| E2 | `./scripts/gem5docker.sh bash scripts/run_e2.sh` y luego `./scripts/gem5docker.sh python3 scripts/parse_e2.py` | 24 corridas, `e2.csv`, `e2_ipc.png` |
+| E3 | `./scripts/gem5docker.sh bash scripts/run_e3.sh 64`, lo mismo con `128`, y luego `./scripts/gem5docker.sh python3 scripts/analizar_e3.py` | Escalar + SVE de 128 a 1024 bits, `e3_cl128.csv`, `e3_speedup_cl128.svg` |
+| E4 | `./scripts/gem5docker.sh bash scripts/run_e4.sh` | 8 corridas, `e4.csv`, `e4_resumen.csv`, `e4_speedup.pdf` |
+| E5 | `./scripts/gem5docker.sh bash scripts/run_e5.sh` y luego `./scripts/gem5docker.sh python3 scripts/plot_e5.py` | 18 corridas, `e5.csv`, gráficos |
+| E6 | `./scripts/gem5docker.sh bash scripts/run_e6.sh` | 11 configuraciones, `e6.csv`, `e6_tabla.csv`, `e6_resultados.pdf` |
 
-Genera las 6 corridas en `results/e1/` (3 CPU x N = 64 y 128), el CSV `results/e1/e1.csv` y el gráfico `results/e1/e1_ipc.png`. `scripts/parse_stats.py` convierte los `stats.txt` en el CSV tomando solo la región de interés. El resto de los experimentos se agregará a medida que se hagan.
+Notas:
+
+- `run_e2.sh` acepta variables para correr un subconjunto, por ejemplo: `./scripts/gem5docker.sh env OUT=results/e2_lq16 LQ=16 ANCHOS="1 2 8" ROBS="192" TAMANOS="64" bash scripts/run_e2.sh`. Así se generaron las pruebas de verificación `results/e2_check/` y `results/e2_lq16/`.
+- E3 usa `ArmTimingSimpleCPU`, sin L2 y con líneas de 128 B (ver `report/e3_analisis_resultados.md`); sus resultados no se comparan directamente con los de O3.
+- `scripts/parse_stats.py` convierte los `stats.txt` en CSV tomando solo el bloque de la ROI.
+- gem5 es determinista: repetir un script produce los mismos ciclos.
+
+## Análisis de resultados
+
+| Experimento | Documento |
+|---|---|
+| E1: línea base de un núcleo | `report/e1_analisis_resultados.md` |
+| E2: arquitectura superescalar | `report/e2_analisis_resultados.md` |
+| E3: extensiones vectoriales SVE | `report/e3_analisis_resultados.md` |
+| E4: multiprocesador | `report/e4_analisis_resultados.md` |
+| E5: coherencia de memoria | `report/e5_analisis_resultados.md` |
+| E6: exploración bajo presupuesto | `report/e6_analisis_resultados.md` |
+
+Aprendizaje continuo: `report/ac1_ac2/` (planes de aprendizaje y fichas de vigilancia) y `report/bitacoras/` (bitácoras individuales).
 
 ## Respaldo de la imagen (opcional)
 
