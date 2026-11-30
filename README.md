@@ -46,7 +46,7 @@ Archivos por integrante:
 
 | Integrante | Bitácora | Reflexión AC4 | Coevaluación |
 |---|---|---|---|
-| Adrian Parajeles | [bitacora_adrian_parajeles.md](report/ac3%20bitacoras/bitacora_adrian_parajeles.md) [AC4_Reflexion_Adrian_Parajeles.pdf](report/ac4%20Reflexiones/AC4_Reflexion_Adrian_Parajeles.pdf) | [Coevaluacion_Adrian_Parajeles.md](report/coevaluacion/Coevaluacion_Adrian_Parajeles.md) |
+| Adrian Parajeles | [bitacora_adrian_parajeles.md](report/ac3%20bitacoras/bitacora_adrian_parajeles.md) | [AC4_Reflexion_Adrian_Parajeles.pdf](report/ac4%20Reflexiones/AC4_Reflexion_Adrian_Parajeles.pdf) | [Coevaluacion_Adrian_Parajeles.md](report/coevaluacion/Coevaluacion_Adrian_Parajeles.md) |
 | Jose Julian Rojas | [bitacora_jose_julian.md](report/ac3%20bitacoras/bitacora_jose_julian.md) | [AC4_Reflexion_Jose_Julian.md](report/ac4%20Reflexiones/AC4_Reflexion_Jose_Julian.md) | [Coevaluacion_Jose_Julian.md](report/coevaluacion/Coevaluacion_Jose_Julian.md) |
 | Cristian Rosa | [bitacora_cristian_rosa.md](report/ac3%20bitacoras/bitacora_cristian_rosa.md) | [AC4_Reflexion_Cristian_Rosa.md](report/ac4%20Reflexiones/AC4_Reflexion_Cristian_Rosa.md) | [Coevaluacion_Cristian_Rosa.md](report/coevaluacion/Coevaluacion_Cristian_Rosa.md) |
 | Sebastián Rojas | [bitacora_sebastian_rojas.md](report/ac3%20bitacoras/bitacora_sebastian_rojas.md) | [AC4_Reflexion_Sebastian_Rojas.md](report/ac4%20Reflexiones/AC4_Reflexion_Sebastian_Rojas.md) | [Coevaluacion_Sebastian_Rojas.md](report/coevaluacion/Coevaluacion_Sebastian_Rojas.md) |
