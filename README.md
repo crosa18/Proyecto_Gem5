@@ -6,6 +6,15 @@ Se evalúan en gem5 (modo SE, ARMv8 + SVE) núcleos superescalares, extensiones 
 
     Costo = N_nucleos x (W_issue / 2 + VL / 128)
 
+> [!CAUTION]
+> **🔴 AVISO PARA EL PROFESOR: INCORPORACIÓN DE CRISTIAN ROSA RODAS A ESTE GRUPO**
+>
+> **Cristian Rosa Rodas es el cuarto integrante de este grupo y trabajó con nosotros durante todo el proyecto. No pertenece a su grupo anterior.**
+>
+> Al inicio el grupo estaba formado por tres integrantes (Adrian Parajeles, Jose Julian Rojas y Sebastián Rojas). Cristian estaba trabajando solo, así que lo incorporamos al grupo. Su trabajo previo (el entorno Docker con gem5 v26, este repositorio y el experimento E1) pasó a ser la base común de los cuatro. Por eso el repositorio está a nombre de su cuenta (`crosa18`).
+>
+> Su aporte y su coevaluación están en este repositorio, igual que los del resto del grupo (ver "Documentación entregada").
+
 ## Integrantes
 
 | Integrante | Experimento a cargo |
@@ -21,17 +30,59 @@ E1 y E6 se realizaron en conjunto.
 
 La configuración recomendada es **8 núcleos O3, ancho 4 y VL de 256 bits (costo 32)**: ejecuta GEMM con N = 128 en 63.3 µs (66.2 GFLOP/s). El detalle está en `report/e6_analisis_resultados.md`.
 
+## Documentación entregada
+
+| Entregable | Ubicación |
+|---|---|
+| Informe técnico (formato IEEE) | [`informe/informe_gem5_gemm.pdf`](informe/informe_gem5_gemm.pdf) |
+| Video del proyecto (YouTube, no listado) | https://youtu.be/wkUaQshNPd0 |
+| Análisis de cada experimento (E1 a E6) | `report/e1_analisis_resultados.md` ... `report/e6_analisis_resultados.md` |
+| Planes de aprendizaje y fichas de vigilancia (AC1/AC2) | [`report/ac1_ac2/`](report/ac1_ac2/) |
+| Bitácoras individuales (AC3) | [`report/ac3 bitacoras/`](report/ac3%20bitacoras/) |
+| Reflexiones individuales (AC4) | [`report/ac4 Reflexiones/`](report/ac4%20Reflexiones/) |
+| Coevaluaciones individuales | [`report/coevaluacion/`](report/coevaluacion/) |
+
+Archivos por integrante:
+
+| Integrante | Bitácora | Reflexión AC4 | Coevaluación |
+|---|---|---|---|
+| Adrian Parajeles | [bitacora_adrian_parajeles.md](report/ac3%20bitacoras/bitacora_adrian_parajeles.md) [AC4_Reflexion_Adrian_Parajeles.pdf](report/ac4%20Reflexiones/AC4_Reflexion_Adrian_Parajeles.pdf) | [Coevaluacion_Adrian_Parajeles.md](report/coevaluacion/Coevaluacion_Adrian_Parajeles.md) |
+| Jose Julian Rojas | [bitacora_jose_julian.md](report/ac3%20bitacoras/bitacora_jose_julian.md) | [AC4_Reflexion_Jose_Julian.md](report/ac4%20Reflexiones/AC4_Reflexion_Jose_Julian.md) | [Coevaluacion_Jose_Julian.md](report/coevaluacion/Coevaluacion_Jose_Julian.md) |
+| Cristian Rosa | [bitacora_cristian_rosa.md](report/ac3%20bitacoras/bitacora_cristian_rosa.md) | [AC4_Reflexion_Cristian_Rosa.md](report/ac4%20Reflexiones/AC4_Reflexion_Cristian_Rosa.md) | [Coevaluacion_Cristian_Rosa.md](report/coevaluacion/Coevaluacion_Cristian_Rosa.md) |
+| Sebastián Rojas | [bitacora_sebastian_rojas.md](report/ac3%20bitacoras/bitacora_sebastian_rojas.md) | [AC4_Reflexion_Sebastian_Rojas.md](report/ac4%20Reflexiones/AC4_Reflexion_Sebastian_Rojas.md) | [Coevaluacion_Sebastian_Rojas.md](report/coevaluacion/Coevaluacion_Sebastian_Rojas.md) |
+
 ## Estructura del repositorio
 
 ```
 Proyecto_Gem5/
-├─ docker/    Dockerfile de la imagen (gem5 con MESI y MOESI, libm5 y compilador cruzado)
-├─ src/       gemm_scalar.c, gemm_sve.c, gemm_omp.c, gemm_omp_sve.c, false_sharing.c
-├─ configs/   configuraciones de gem5
-├─ scripts/   gem5docker.sh, run_e1.sh ... run_e6.sh, parse_stats.py y scripts de gráficos
-├─ results/   salidas de gem5 por corrida (stats.txt, config.ini, salida.log) + CSV y gráficos
-└─ report/    análisis por experimento, AC1/AC2, bitácoras e informe IEEE
+├─ docker/       Dockerfile de la imagen (gem5 con MESI y MOESI, libm5 y compilador cruzado)
+├─ src/          gemm_scalar.c, gemm_sve.c, gemm_omp.c, gemm_omp_sve.c, false_sharing.c
+├─ configs/      configuraciones de gem5
+├─ scripts/      gem5docker.sh, run_e1.sh ... run_e6.sh, parse_stats.py y scripts de gráficos
+├─ results/      salidas de gem5 por corrida (stats.txt, config.ini, salida.log) + CSV y gráficos
+├─ informe/      informe IEEE en PDF
+└─ report/       análisis por experimento, AC1/AC2, bitácoras e informe IEEE
+   ├─ e1_analisis_resultados.md ... e6_analisis_resultados.md
+   ├─ ac1_ac2/              planes de aprendizaje y fichas de vigilancia
+   ├─ ac3 bitacoras/        bitácoras individuales
+   ├─ ac4 Reflexiones/      reflexiones individuales
+   └─ coevaluacion/         coevaluaciones individuales
 ```
+
+Contenido de `results/`:
+
+| Carpeta | Contenido |
+|---|---|
+| `e1/` | 6 corridas (TimingSimple, Minor y O3 con N = 64 y 128) y `e1.csv` |
+| `e2/` | 24 corridas (ancho 1, 2, 4 y 8, ROB de 32, 64 y 192, N = 64 y 128) y `e2.csv` |
+| `e2b/` | corridas adicionales de E2 con N = 64 y su `e2.csv` |
+| `e2_check/`, `e2_lq16/` | pruebas de verificación de E2 (una corrida de control y cola de cargas de 16 entradas) |
+| `e3/` | escalar y SVE de 128 a 1024 bits con N = 64 y 128, `e3_cl128.csv` |
+| `e4/` | 1, 2, 4 y 8 núcleos con N = 64 y 128, `e4.csv` y `e4_resumen.csv` |
+| `e5/fs/` | microbenchmark de falsa compartición, MESI y MOESI, 2, 4 y 8 hilos, con y sin relleno |
+| `e5/gemm/` | GEMM con MESI y MOESI, 2, 4 y 8 núcleos |
+| `e5/` | `e5.csv` y `e5_ruby_detalle.csv` (mensajes y transiciones de Ruby) |
+| `e6/` | 11 configuraciones bajo el presupuesto de 32, `e6.csv` y `e6_tabla.csv` |
 
 ## Versión de gem5
 
@@ -202,7 +253,8 @@ Notas:
 
 - `run_e2.sh` acepta variables para correr un subconjunto, por ejemplo: `./scripts/gem5docker.sh env OUT=results/e2_lq16 LQ=16 ANCHOS="1 2 8" ROBS="192" TAMANOS="64" bash scripts/run_e2.sh`. Así se generaron las pruebas de verificación `results/e2_check/` y `results/e2_lq16/`.
 - E3 usa `ArmTimingSimpleCPU`, sin L2 y con líneas de 128 B (ver `report/e3_analisis_resultados.md`); sus resultados no se comparan directamente con los de O3.
-- `scripts/parse_stats.py` convierte los `stats.txt` en CSV tomando solo el bloque de la ROI.
+- `scripts/parse_stats.py` convierte los `stats.txt` en CSV tomando solo el bloque de la ROI. `scripts/parse_e5.py` y `scripts/ruby_stats.sh` hacen lo mismo para E5 y extraen los contadores de Ruby.
+- Los gráficos de E1, E4 y E6 se regeneran con `scripts/plot_e1.py`, `scripts/plot_e4.py` y `scripts/plot_e6.py`.
 - gem5 es determinista: repetir un script produce los mismos ciclos.
 
 ## Análisis de resultados
@@ -216,4 +268,6 @@ Notas:
 | E5: coherencia de memoria | `report/e5_analisis_resultados.md` |
 | E6: exploración bajo presupuesto | `report/e6_analisis_resultados.md` |
 
-Aprendizaje continuo: `report/ac1_ac2/` (planes de aprendizaje y fichas de vigilancia) y `report/bitacoras/` (bitácoras individuales).
+Aprendizaje continuo: `report/ac1_ac2/` (planes de aprendizaje y fichas de vigilancia) y `report/ac3 bitacoras/` (bitácoras individuales).
+
+El resumen de todo el trabajo está en el informe (`informe/informe_gem5_gemm.pdf`) y en el video: https://youtu.be/wkUaQshNPd0
