@@ -2,6 +2,8 @@
 
 Proyecto 2 de Arquitectura de Computadoras I (EL4314, TEC).
 
+Repositorio: https://github.com/crosa18/Proyecto_Gem5
+
 Se evalúan en gem5 (modo SE, ARMv8 + SVE) núcleos superescalares, extensiones vectoriales, multiprocesadores y protocolos de coherencia para la multiplicación de matrices densas C = A x B en precisión simple. La pregunta central es qué combinación de núcleos, ancho superescalar, longitud vectorial y protocolo de coherencia minimiza el tiempo de ejecución de GEMM con un presupuesto de 32 unidades de costo.
 
     Costo = N_nucleos x (W_issue / 2 + VL / 128)
